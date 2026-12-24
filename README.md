@@ -1,3 +1,31 @@
-# Olympic-Record
-OlympicRecord is a smart service that gives you statistics about athletes and recommends sports based on athlete's similar tastes.
-In OlympicRecord, users with admin privileges can add a sport that takes place in a city, add an athlete to a sport, confirm medal's rankings or simply make an athlete an observer of a sport.
+OlympicRecord
+
+A Java and PostgreSQL service that manages sports and athletes, computes statistics, and recommends sports based on athletes with similar interests.
+
+Features
+Management: add and delete athletes and sports, join or leave a sport, record or cancel medals, manage friendships and observer payments.
+Participants and observers: active athletes compete; inactive athletes observe and pay a fee.
+Statistics: medals per athlete and per country, sport income, best country, most popular city and top-rated athletes (gold 3, silver 2, bronze 1).
+Recommendations: "close" athletes share at least half of your sports. Up to three sports that are common among them, and new to you, are suggested.
+Database design
+Tables: Sport, Athlete, Medals, ObserveOrParticipate, Friends
+Primary and foreign keys, CHECK constraints and cascading deletes enforce data integrity.
+SQL views support the medal, ranking and city statistics.
+Project structure
+Path	Content
+src/main/java/olympic/Solution.java	Database schema and service operations (JDBC)
+src/main/java/olympic/business/	Athlete, Sport, ReturnValue
+src/main/java/olympic/data/	Database connection and error codes
+src/test/java/olympic/	JUnit tests
+Setup
+
+Requires Java 8 or later, Maven and PostgreSQL.
+
+Create a PostgreSQL database and user.
+Set their details in src/main/resources/config.properties.
+Run the tests:
+bash
+mvn test
+Background
+
+Database Management Systems course project (236363) at the Technion.
