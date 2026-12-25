@@ -32,4 +32,4 @@ mvn test
 ```
 
 ## Background
-Database Management Systems course project (236363) at the Technion.
+Database Management Systems course project at the Technion.
